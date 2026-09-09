@@ -4,11 +4,13 @@ import close from "../../images/close-icon.svg";
 const ModalWithForm = ({
   children,
   buttonText = "Add Garment",
+  secondaryButtonText,
   title,
   isOpen,
   onClose,
   name,
   onSubmit,
+  onSecondaryClick,
 }) => {
   return (
     <div className={`modal ${isOpen ? "modal__opened" : ""}`}>
@@ -23,9 +25,21 @@ const ModalWithForm = ({
           onSubmit={onSubmit}
         >
           {children}
-          <button type="submit" className="modal__submit-btn">
-            {buttonText}
-          </button>
+          <div className="modal__auth-btns">
+            <button type="submit" className="modal__auth-submit-btn">
+              {buttonText}
+            </button>
+
+            {secondaryButtonText && (
+              <button
+                type="button"
+                className="modal__secondary-btn"
+                onClick={onSecondaryClick}
+              >
+                {secondaryButtonText}
+              </button>
+            )}
+          </div>
         </form>
       </div>
     </div>

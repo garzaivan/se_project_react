@@ -5,6 +5,8 @@ import Header from "../Header/Header";
 import Main from "../Main/Main";
 import Footer from "../Footer/Footer";
 import AddItemModal from "../AddItemModal/AddItemModal";
+import RegisterModal from "../RegisterModal/RegisterModal";
+import LoginModal from "../LoginModal/LoginModal";
 import Profile from "../Profile/Profile";
 import ItemModal from "../ItemModal/ItemModal";
 import ConfirmationModal from "../ConfirmationModal/ConfirmationModal";
@@ -25,6 +27,7 @@ function App() {
   const [selectedCard, setSelectedCard] = useState({});
   const [clothingItems, setClothingItems] = useState([]);
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const handleToggleSwitchChange = () => {
     setCurrentTemperatureUnit(currentTemperatureUnit === "F" ? "C" : "F");
@@ -37,6 +40,14 @@ function App() {
 
   const handleAddClick = () => {
     setActiveModal("add-garments");
+  };
+
+  const handleRegisterClick = () => {
+    setActiveModal("register-modal");
+  };
+
+  const handleLoginClick = () => {
+    setActiveModal("login-modal");
   };
 
   const handleConfirmationClick = () => {
@@ -105,6 +116,9 @@ function App() {
                   <Header
                     handleAddClick={handleAddClick}
                     weatherData={weatherData}
+                    isLoggedIn={isLoggedIn}
+                    handleRegisterClick={handleRegisterClick}
+                    handleLoginClick={handleLoginClick}
                   />
                   <Main
                     weatherData={weatherData}
@@ -122,6 +136,9 @@ function App() {
                   <Header
                     handleAddClick={handleAddClick}
                     weatherData={weatherData}
+                    isLoggedIn={isLoggedIn}
+                    handleRegisterClick={handleRegisterClick}
+                    handleLoginClick={handleLoginClick}
                   />
                   <Profile
                     clothingItems={clothingItems}
@@ -152,6 +169,17 @@ function App() {
           onClose={closeActiveModal}
           handleDeleteItem={handleDeleteItem}
           card={selectedCard}
+        />
+        <RegisterModal
+          name="register-modal"
+          isOpen={activeModal === "register-modal"}
+          onClose={closeActiveModal}
+        />
+
+        <LoginModal
+          name="login-modal"
+          isOpen={activeModal === "login-modal"}
+          onClose={closeActiveModal}
         />
       </div>
     </CurrentTemperatureUnitContext.Provider>
