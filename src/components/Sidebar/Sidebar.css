@@ -19,3 +19,31 @@
   height: 56px;
   display: block;
 }
+
+.sidebar__edit-profile-btn {
+  height: 25px;
+  width: 171px;
+  margin: 24px 0 8px 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sidebar__sign-out-btn {
+  height: 25px;
+  width: 65px;
+  margin: 0 0 8px 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}

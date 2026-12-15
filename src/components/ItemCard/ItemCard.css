@@ -10,21 +10,48 @@
   overflow: hidden;
 }
 
-.card__name {
+.card__header {
   position: absolute;
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  z-index: 0;
+}
+
+.card__name {
   margin: 0;
-  padding: 2px 12px;
-  background-color: #fff;
-  border-radius: 4px;
+  padding: 0;
   text-align: center;
   font-size: 16px;
   font-weight: 700;
   line-height: 20px;
   white-space: normal;
   word-break: break-word;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 2px 12px;
+}
+
+.card__like-button {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__like-button img {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .card__image {

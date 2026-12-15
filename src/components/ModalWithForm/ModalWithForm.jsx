@@ -26,7 +26,14 @@ const ModalWithForm = ({
         >
           {children}
           <div className="modal__auth-btns">
-            <button type="submit" className="modal__auth-submit-btn">
+            <button
+              type="submit"
+              className={
+                name === "add-garments"
+                  ? "modal__submit-btn"
+                  : "modal__auth-submit-btn"
+              }
+            >
               {buttonText}
             </button>
 

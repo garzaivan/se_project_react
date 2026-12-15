@@ -1,6 +1,7 @@
 import "./Header.css";
+import { useContext } from "react";
+import CurrentUserContext from "../../contexts/CurrentUserContext";
 import logo from "../../images/logo.svg";
-import avatar from "../../images/avatar.png";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import { NavLink } from "react-router-dom";
 
@@ -11,6 +12,7 @@ function Header({
   handleRegisterClick,
   handleLoginClick,
 }) {
+  const currentUser = useContext(CurrentUserContext);
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",
@@ -39,12 +41,18 @@ function Header({
 
           <NavLink className="header__nav-link" to="/profile">
             <div className="header__user-container">
-              <p className="header__username">Terrence Tegegne</p>
-              <img
-                src={avatar}
-                alt="Terrence Tegegne"
-                className="header__avatar"
-              />
+              <p className="header__username">{currentUser.name}</p>
+              {currentUser.avatar ? (
+                <img
+                  src={currentUser.avatar}
+                  alt={currentUser.name}
+                  className="header__avatar"
+                />
+              ) : (
+                <div className="header__avatar-placeholder">
+                  {currentUser.name?.charAt(0)}
+                </div>
+              )}
             </div>
           </NavLink>
         </>

@@ -2,13 +2,19 @@ import { useForm } from "../../hooks/useForm";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
 const AddItemModal = ({ isOpen, onClose, onAddItem }) => {
-  const defaultValues = { name: "", imageUrl: "", weather: "" };
+  const defaultValues = { name: "", imageUrl: "", weatherType: "" };
 
-  const { values, handleChange } = useForm(defaultValues);
+  const { values, handleChange, setValues } = useForm(defaultValues);
 
   function handleSubmit(evt) {
     evt.preventDefault();
     onAddItem(values);
+    handleClose();
+  }
+
+  function handleClose() {
+    setValues(defaultValues);
+    onClose();
   }
 
   return (
@@ -16,7 +22,7 @@ const AddItemModal = ({ isOpen, onClose, onAddItem }) => {
       name="add-garments"
       title="New Garment"
       buttonText="Add Garment"
-      onClose={onClose}
+      onClose={handleClose}
       isOpen={isOpen}
       onSubmit={handleSubmit}
     >
@@ -59,6 +65,7 @@ const AddItemModal = ({ isOpen, onClose, onAddItem }) => {
             id="hot-selection"
             value="hot"
             onChange={handleChange}
+            checked={values.weatherType === "hot"}
             required
           />
           Hot
@@ -71,6 +78,7 @@ const AddItemModal = ({ isOpen, onClose, onAddItem }) => {
             id="warm-selection"
             value="warm"
             onChange={handleChange}
+            checked={values.weatherType === "warm"}
             required
           />
           Warm
@@ -83,6 +91,7 @@ const AddItemModal = ({ isOpen, onClose, onAddItem }) => {
             id="cold-selection"
             value="cold"
             onChange={handleChange}
+            checked={values.weatherType === "cold"}
             required
           />
           Cold

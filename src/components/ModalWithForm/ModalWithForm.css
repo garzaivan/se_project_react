@@ -85,7 +85,7 @@
 .modal__radio-btns {
   display: flex;
   flex-direction: column;
-  margin: 24px 0 32px;
+  margin: 24px 0 0 0;
   padding: 0;
   gap: 8px;
   border-style: none;
@@ -109,7 +109,7 @@
   cursor: pointer;
 }
 
-.modal__submit-btn {
+form[name="add-garments"] .modal__submit-btn {
   background-color: #000000;
   color: #ffffff;
   border-radius: 4px;
@@ -160,4 +160,21 @@
   height: 40px;
   width: 80px;
   padding: 0 0 0 12px;
+  cursor: pointer;
+}
+
+form[name="edit-profile-modal"] .modal__auth-submit-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 4px;
+  border-style: none;
+  width: 128px;
+  height: 36px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background-color 0.25s ease-in-out;
+  cursor: pointer;
+  white-space: nowrap;
 }

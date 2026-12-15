@@ -1,7 +1,7 @@
 import { useForm } from "../../hooks/useForm";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-const RegisterModal = ({ isOpen, onClose }) => {
+const RegisterModal = ({ isOpen, onClose, onRegister, onLoginClick }) => {
   const defaultValues = {
     email: "",
     password: "",
@@ -14,7 +14,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
   function handleSubmit(evt) {
     evt.preventDefault();
 
-    console.log("Register values:", values);
+    onRegister(values.name, values.avatar, values.email, values.password);
   }
 
   return (
@@ -23,6 +23,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
       title="Sign Up"
       buttonText="Sign Up"
       secondaryButtonText="or Log In"
+      onSecondaryClick={onLoginClick}
       onClose={onClose}
       isOpen={isOpen}
       onSubmit={handleSubmit}

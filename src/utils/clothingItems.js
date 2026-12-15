@@ -1,4 +1,5 @@
-const baseUrl = "http://localhost:3000";
+const baseUrl = "http://localhost:3002";
+const apiUrl = "http://localhost:3002";
 
 const headers = { "Content-Type": "application/json" };
 
@@ -10,10 +11,13 @@ export const getItems = () => {
   return fetch(`${baseUrl}/items`, { headers }).then(handleServerResponse);
 };
 
-export const addItem = ({ name, imageUrl, weather }) => {
-  return fetch(`${baseUrl}/items`, {
+export const addItem = ({ name, imageUrl, weather }, token) => {
+  return fetch(`${apiUrl}/items`, {
     method: "POST",
-    headers,
+    headers: {
+      ...headers,
+      authorization: `Bearer ${token}`,
+    },
     body: JSON.stringify({
       name,
       imageUrl,
@@ -22,9 +26,32 @@ export const addItem = ({ name, imageUrl, weather }) => {
   }).then(handleServerResponse);
 };
 
-export const deleteItem = (itemId) => {
-  return fetch(`${baseUrl}/items/${itemId}`, {
+export const deleteItem = (itemId, token) => {
+  return fetch(`${apiUrl}/items/${itemId}`, {
     method: "DELETE",
-    headers,
+    headers: {
+      ...headers,
+      authorization: `Bearer ${token}`,
+    },
+  }).then(handleServerResponse);
+};
+
+export const addLike = (itemId, token) => {
+  return fetch(`${apiUrl}/items/${itemId}/likes`, {
+    method: "PUT",
+    headers: {
+      ...headers,
+      authorization: `Bearer ${token}`,
+    },
+  }).then(handleServerResponse);
+};
+
+export const removeLike = (itemId, token) => {
+  return fetch(`${apiUrl}/items/${itemId}/likes`, {
+    method: "DELETE",
+    headers: {
+      ...headers,
+      authorization: `Bearer ${token}`,
+    },
   }).then(handleServerResponse);
 };

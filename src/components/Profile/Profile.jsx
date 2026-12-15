@@ -6,14 +6,21 @@ export default function Profile({
   clothingItems,
   handleCardClick,
   handleAddClick,
+  handleEditProfileClick,
+  handleCardLike,
+  handleSignOut,
 }) {
   return (
     <section className="profile">
-      <SideBar />
+      <SideBar
+        handleEditProfileClick={handleEditProfileClick}
+        handleSignOut={handleSignOut}
+      />
       <ClothesSection
         clothingItems={clothingItems}
         handleCardClick={handleCardClick}
         handleAddClick={handleAddClick}
+        onCardLike={handleCardLike}
       />
     </section>
   );

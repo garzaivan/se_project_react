@@ -1,18 +1,24 @@
 import { useForm } from "../../hooks/useForm";
+import { login } from "../../utils/auth";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
-const LoginModal = ({ isOpen, onClose }) => {
+const LoginModal = ({ isOpen, onClose, onLogin, onSignUpClick }) => {
   const defaultValues = {
     email: "",
     password: "",
   };
 
-  const { values, handleChange } = useForm(defaultValues);
+  const { values, handleChange, setValues } = useForm(defaultValues);
 
   function handleSubmit(evt) {
     evt.preventDefault();
+    onLogin(values.email, values.password);
+    handleClose();
+  }
 
-    console.log("Login values:", values);
+  function handleClose() {
+    setValues(defaultValues);
+    onClose();
   }
 
   return (
@@ -21,6 +27,7 @@ const LoginModal = ({ isOpen, onClose }) => {
       title="Log In"
       buttonText="Log In"
       secondaryButtonText="or Sign Up"
+      onSecondaryClick={onSignUpClick}
       onClose={onClose}
       isOpen={isOpen}
       onSubmit={handleSubmit}
