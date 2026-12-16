@@ -1,5 +1,17 @@
 const baseUrl = "http://localhost:3002";
 
+const handleResponse = (res) => {
+  if (res.status === 401) {
+    localStorage.removeItem("jwt");
+  }
+
+  if (!res.ok) {
+    return Promise.reject(`Error: ${res.status}`);
+  }
+
+  return res.json();
+};
+
 export const register = (name, avatar, email, password) => {
   return fetch(`${baseUrl}/signup`, {
     method: "POST",
@@ -7,13 +19,7 @@ export const register = (name, avatar, email, password) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ name, avatar, email, password }),
-  }).then((res) => {
-    if (!res.ok) {
-      return Promise.reject(`Error: ${res.status}`);
-    }
-
-    return res.json();
-  });
+  }).then(handleResponse);
 };
 
 export const login = (email, password) => {
@@ -23,13 +29,7 @@ export const login = (email, password) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ email, password }),
-  }).then((res) => {
-    if (!res.ok) {
-      return Promise.reject(`Error: ${res.status}`);
-    }
-
-    return res.json();
-  });
+  }).then(handleResponse);
 };
 
 export const checkToken = (token) => {
@@ -39,13 +39,7 @@ export const checkToken = (token) => {
       "Content-Type": "application/json",
       authorization: `Bearer ${token}`,
     },
-  }).then((res) => {
-    if (!res.ok) {
-      return Promise.reject(`Error: ${res.status}`);
-    }
-
-    return res.json();
-  });
+  }).then(handleResponse);
 };
 
 export const updateUser = (name, avatar, token) => {
@@ -56,8 +50,5 @@ export const updateUser = (name, avatar, token) => {
       authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ name, avatar }),
-  }).then((res) => {
-    if (!res.ok) return Promise.reject(`Error: ${res.status}`);
-    return res.json();
-  });
+  }).then(handleResponse);
 };

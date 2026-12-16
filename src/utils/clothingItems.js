@@ -4,7 +4,15 @@ const apiUrl = "http://localhost:3002";
 const headers = { "Content-Type": "application/json" };
 
 export const handleServerResponse = (res) => {
-  return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
+  if (res.status === 401) {
+    localStorage.removeItem("jwt");
+  }
+
+  if (!res.ok) {
+    return Promise.reject(`Error: ${res.status}`);
+  }
+
+  return res.json();
 };
 
 export const getItems = () => {

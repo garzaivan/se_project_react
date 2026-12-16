@@ -18,7 +18,7 @@ const EditProfileModal = ({ isOpen, onClose, onUpdateUser }) => {
       name: currentUser?.name || "",
       avatar: currentUser?.avatar || "",
     });
-  }, [currentUser, setValues]);
+  }, [isOpen]);
 
   function handleSubmit(evt) {
     evt.preventDefault();

@@ -5,7 +5,7 @@
 .cards__list {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
   gap: 20px;

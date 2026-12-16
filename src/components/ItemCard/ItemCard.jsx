@@ -30,17 +30,18 @@ function ItemCard({ item, onCardClick, onCardLike }) {
     <li className="card">
       <div className="card__header">
         <h2 className="card__name">{item.name}</h2>
-        <button
-          type="button"
-          className={itemLikeButtonClassName}
-          onClick={handleLike}
-          disabled={!currentUser?._id}
-        >
-          <img
-            src={isLiked ? liked : unliked}
-            alt={isLiked ? "Liked" : "Not liked"}
-          />
-        </button>
+        {currentUser?._id && (
+          <button
+            type="button"
+            className={itemLikeButtonClassName}
+            onClick={handleLike}
+          >
+            <img
+              src={isLiked ? liked : unliked}
+              alt={isLiked ? "Liked" : "Not liked"}
+            />
+          </button>
+        )}
       </div>
 
       <img
