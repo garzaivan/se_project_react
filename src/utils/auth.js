@@ -1,4 +1,4 @@
-const baseUrl = "http://localhost:3002";
+const baseUrl = "http://localhost:3001";
 
 const handleResponse = (res) => {
   if (res.status === 401) {
