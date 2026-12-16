@@ -1,5 +1,5 @@
-const baseUrl = "http://localhost:3002";
-const apiUrl = "http://localhost:3002";
+const baseUrl = "http://localhost:3001";
+const apiUrl = "http://localhost:3001";
 
 const headers = { "Content-Type": "application/json" };
 
